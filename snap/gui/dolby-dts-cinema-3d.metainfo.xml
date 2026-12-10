@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.dolphinps2.dolby_dts_cinema_3d</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Dolby &amp; DTS Cinema 3D Pro</name>
+  <summary>Hybrid 5.1 / 7.1 Surround Audio Console for Linux</summary>
+  <description>
+    <p>Hybrid 5.1 / 7.1 Surround Audio Console for Linux (PipeWire). Features stereo-to-5.1 Cinema matrix upmix with 12 EQ profiles, 7.1 HRTF binaural convolver based on HeSuVi (55+ WAV presets), Wide Center Haas spatial widening, rear channel boost up to +6 dB, and real-time VFD spectrum analyzer.</p>
+  </description>
+  <launchable type="desktop-id">dolby-dts-cinema-3d.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Main VFD Console</caption>
+      <image>https://githubusercontent.com</image>
+    </screenshot>
+    <screenshot>
+      <caption>Amber Cinema Theme</caption>
+      <image>https://githubusercontent.com</image>
+    </screenshot>
+    <screenshot>
+      <caption>Blue Studio Theme</caption>
+      <image>https://githubusercontent.com</image>
+    </screenshot>
+  </screenshots>
+  <url type="homepage">https://github.com</url>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+  </categories>
+</component>
