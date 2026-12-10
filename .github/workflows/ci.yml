@@ -91,6 +91,13 @@ jobs:
         with:
           name: snap-package
           path: ${{ steps.build.outputs.snap }}
+      - name: Publish to Snap Store
+        if: env.SNAPCRAFT_STORE_CREDENTIALS != ''
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        run: |
+          sudo snap install snapcraft --classic
+          snapcraft upload --release=stable ${{ steps.build.outputs.snap }}
 
   publish-release:
     name: Publish All Assets to GitHub Release
