@@ -10,12 +10,13 @@ confinement: strict
 
 apps:
   dolby-dts-cinema-3d:
-    command: bin/python3 $SNAP/app/main.py
+    command: bin/launch.sh
     desktop: snap/gui/dolby-dts-cinema-3d.desktop
     environment:
       LD_LIBRARY_PATH: $SNAP/usr/lib/x86_64-linux-gnu:$SNAP/lib/x86_64-linux-gnu:$SNAP/usr/lib/x86_64-linux-gnu/pulseaudio
       QT_PLUGIN_PATH: $SNAP/lib/python3.10/site-packages/PySide6/Qt/plugins
       QT_QPA_PLATFORM: xcb
+      PIPEWIRE_CONFIG_DIR: $SNAP/usr/share/pipewire
       PIPEWIRE_MODULE_DIR: $SNAP/usr/lib/x86_64-linux-gnu/pipewire-0.3
       SPA_PLUGIN_DIR: $SNAP/usr/lib/x86_64-linux-gnu/spa-0.2
       FONTCONFIG_PATH: $SNAP/etc/fonts
@@ -26,6 +27,7 @@ apps:
       - x11
       - audio-playback
       - audio-record
+      - pipewire
       - home
 
 parts:
@@ -60,5 +62,17 @@ parts:
       - libx11-xcb1
     override-build: |
       craftctl default
-      mkdir -p $CRAFT_PART_INSTALL/app
+      mkdir -p $CRAFT_PART_INSTALL/app $CRAFT_PART_INSTALL/bin
       cp -r *.py hrir icon.png $CRAFT_PART_INSTALL/app/
+      cat << "LAUNCH" > $CRAFT_PART_INSTALL/bin/launch.sh
+      #!/bin/sh
+      REAL_UID=$(id -u)
+      if [ -S "/run/user/$REAL_UID/pulse/native" ]; then
+        export PULSE_SERVER="unix:/run/user/$REAL_UID/pulse/native"
+      fi
+      if [ -S "/run/user/$REAL_UID/pipewire-0" ]; then
+        export PIPEWIRE_RUNTIME_DIR="/run/user/$REAL_UID"
+      fi
+      exec "$SNAP/bin/python3" "$SNAP/app/main.py" "$@"
+      LAUNCH
+      chmod +x $CRAFT_PART_INSTALL/bin/launch.sh
