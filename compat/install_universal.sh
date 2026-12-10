@@ -19,13 +19,13 @@ run_root() {
 }
 
 if command -v pacman >/dev/null 2>&1; then
-    run_root "pacman -Sy --noconfirm --needed python python-pyqt6 python-numpy python-scipy pipewire-pulse"
+    run_root "pacman -Sy --noconfirm --needed python pyside6 python-numpy python-scipy pipewire-pulse"
 elif command -v apt-get >/dev/null 2>&1; then
-    run_root "apt-get update && apt-get install -y python3 python3-pyqt6 python3-numpy python3-scipy pipewire-pulse libxcb-cursor0 libgl1 curl tar xz-utils || true"
+    run_root "apt-get update && apt-get install -y python3 python3-pyside6.qtwidgets python3-pyside6.qtgui python3-pyside6.qtcore python3-numpy python3-scipy pipewire-pulse libxcb-cursor0 libgl1 curl tar xz-utils || true"
 elif command -v dnf >/dev/null 2>&1; then
-    run_root "dnf install -y python3 python3-pyqt6 python3-numpy python3-scipy pipewire-pulseaudio || true"
+    run_root "dnf install -y python3 python3-pyside6.qtwidgets python3-pyside6.qtgui python3-pyside6.qtcore python3-numpy python3-scipy pipewire-pulseaudio || true"
 elif command -v zypper >/dev/null 2>&1; then
-    run_root "zypper install -y python3 python3-qt6 python3-numpy python3-scipy pipewire-pulseaudio || true"
+    run_root "zypper install -y python3 python3-pyside6 python3-numpy python3-scipy pipewire-pulseaudio || true"
 fi
 
 mkdir -p "$DEST" "$BIN" "$APPS" "$ICONS"
@@ -36,11 +36,11 @@ fi
 PY="python3"
 [ -x "$DEST/venv/bin/python" ] && PY="$DEST/venv/bin/python"
 
-if ! "$PY" -c "import PyQt6, numpy, scipy" >/dev/null 2>&1; then
+if ! "$PY" -c "import PySide6, numpy, scipy" >/dev/null 2>&1; then
     python3 -m venv "$DEST/venv" || true
     if [ -x "$DEST/venv/bin/pip" ]; then
         "$DEST/venv/bin/pip" install --upgrade pip
-        "$DEST/venv/bin/pip" install PyQt6 numpy scipy
+        "$DEST/venv/bin/pip" install PySide6 numpy scipy
         PY="$DEST/venv/bin/python"
     fi
 fi

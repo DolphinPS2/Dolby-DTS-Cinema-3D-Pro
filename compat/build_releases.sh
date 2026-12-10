@@ -57,7 +57,7 @@ cat > "$DEB_ROOT/usr/bin/dolby-dts-cinema-3d" << 'BIN'
 USER_DIR="$HOME/.local/share/dolby-dts-cinema-3d"
 PY_EXEC="python3"
 [ -x "$USER_DIR/venv/bin/python" ] && PY_EXEC="$USER_DIR/venv/bin/python"
-if ! "$PY_EXEC" -c "import PyQt6, numpy, scipy" >/dev/null 2>&1 || ! command -v pactl >/dev/null 2>&1; then
+if ! "$PY_EXEC" -c "import PySide6, numpy, scipy" >/dev/null 2>&1 || ! command -v pactl >/dev/null 2>&1; then
 exec bash /usr/share/dolby-dts-cinema-3d/compat/install_universal.sh
 fi
 exec "$PY_EXEC" /usr/share/dolby-dts-cinema-3d/main.py "$@"
@@ -82,7 +82,7 @@ Version: ${VER}
 Section: sound
 Priority: optional
 Architecture: all
-Depends: python3, python3-pyqt6, python3-numpy, python3-scipy
+Depends: python3, python3-pyside6.qtwidgets, python3-pyside6.qtgui, python3-pyside6.qtcore, python3-numpy, python3-scipy
 Recommends: libgl1, libegl1, libxkbcommon-x11-0, libxcb-cursor0, pipewire-pulse, pulseaudio-utils
 Maintainer: DolphinPS2 <dolphinps2@github.com>
 Description: Hybrid 5.1 / 7.1 Surround Audio Console for Linux
@@ -135,7 +135,7 @@ HERE="$(dirname "$(readlink -f "$0")")"
 USER_DIR="$HOME/.local/share/dolby-dts-cinema-3d"
 PY_EXEC="python3"
 [ -x "$USER_DIR/venv/bin/python" ] && PY_EXEC="$USER_DIR/venv/bin/python"
-if ! "$PY_EXEC" -c "import PyQt6, numpy, scipy" 2>/dev/null || ! command -v pactl >/dev/null 2>&1; then
+if ! "$PY_EXEC" -c "import PySide6, numpy, scipy" 2>/dev/null || ! command -v pactl >/dev/null 2>&1; then
 "$HERE/usr/share/dolby-dts-cinema-3d/compat/install_universal.sh"
 exit 0
 fi

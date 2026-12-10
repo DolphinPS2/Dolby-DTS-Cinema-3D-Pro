@@ -18,31 +18,31 @@ jobs:
           - name: Ubuntu 24.04 (.deb + Xvfb GUI)
             image: ubuntu:24.04
             setup: |
-              apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-pyqt6 python3-numpy python3-scipy pipewire-pulse libgl1 libegl1 libxkbcommon-x11-0 binutils xvfb
+              apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-pyside6.qtwidgets python3-pyside6.qtgui python3-pyside6.qtcore python3-numpy python3-scipy pipewire-pulse libgl1 libegl1 libxkbcommon-x11-0 binutils xvfb
               bash compat/build_releases.sh 1.0.0
               apt-get install -y ./dist/dolby-dts-cinema-3d_1.0.0_all.deb
               xvfb-run -a timeout 5 python3 /usr/share/dolby-dts-cinema-3d/main.py || [ $? -eq 124 ]
           - name: Debian 12 Bookworm (.deb)
             image: debian:12
             setup: |
-              apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-pyqt6 python3-numpy python3-scipy pipewire-pulse binutils
+              apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-pyside6.qtwidgets python3-pyside6.qtgui python3-pyside6.qtcore python3-numpy python3-scipy pipewire-pulse binutils
               bash compat/build_releases.sh 1.0.0
               apt-get install -y ./dist/dolby-dts-cinema-3d_1.0.0_all.deb
               python3 -c "import sys; sys.path.insert(0, \"/usr/share/dolby-dts-cinema-3d\"); import audio_engine, themes_3d; print(\"Debian OK\")"
           - name: Fedora 41
             image: fedora:41
             setup: |
-              dnf install -y python3 python3-pyqt6 python3-numpy python3-scipy pipewire-pulseaudio
+              dnf install -y python3 python3-pyside6.qtwidgets python3-pyside6.qtgui python3-pyside6.qtcore python3-numpy python3-scipy pipewire-pulseaudio
               python3 -c "import audio_engine, themes_3d; print(\"Fedora OK\")"
           - name: openSUSE Tumbleweed
             image: opensuse/tumbleweed:latest
             setup: |
-              zypper --non-interactive refresh && zypper --non-interactive install --no-recommends python3-qt6 python3-numpy python3-scipy pipewire-pulseaudio
+              zypper --non-interactive refresh && zypper --non-interactive install --no-recommends python3-pyside6 python3-numpy python3-scipy pipewire-pulseaudio
               python3 -c "import audio_engine, themes_3d; print(\"openSUSE OK\")"
           - name: Arch Linux (PKGBUILD + makepkg)
             image: archlinux:latest
             setup: |
-              pacman -Sy --noconfirm python python-pyqt6 python-numpy python-scipy pipewire-pulse base-devel sudo
+              pacman -Sy --noconfirm python pyside6 python-numpy python-scipy pipewire-pulse base-devel sudo
               useradd -m builder && echo "builder ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
               chown -R builder:builder .
               su - builder -c "cd $(pwd) && bash compat/build_releases.sh 1.0.0"
