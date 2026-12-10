@@ -148,7 +148,7 @@ if [ -z "$APPTOOL" ]; then
 mkdir -p "$HOME/.cache"
 APPTOOL="$HOME/.cache/appimagetool-x86_64.AppImage"
 if [ ! -x "$APPTOOL" ]; then
-curl --connect-timeout 5 --max-time 20 -fL "https://github.com" -o "$APPTOOL" || rm -f "$APPTOOL"
+curl --connect-timeout 5 --max-time 20 -fL "https://github.comAppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage" -o "$APPTOOL" || rm -f "$APPTOOL"
 [ -f "$APPTOOL" ] && chmod +x "$APPTOOL"
 fi
 fi
