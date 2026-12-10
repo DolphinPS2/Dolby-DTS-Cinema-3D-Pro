@@ -1,10 +1,11 @@
-name: Build & Check (Python + Snap)
+name: Build & Release Snap
 
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+
+permissions:
+  contents: write
 
 jobs:
   lint-python:
@@ -22,9 +23,17 @@ jobs:
           flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
 
   build-snap:
-    name: Build Snap Package
-    runs-on: ubuntu-latest
+    name: Build & Publish Snap
+    needs: lint-python
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Build Snap
-        uses: canonical/action-snapcraft@v1
+        id: build
+        uses: snapcore/action-build@v1
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: Dolby & DTS Cinema 3D Pro v1.0
+          files: ${{ steps.build.outputs.snap }}
