@@ -1,11 +1,13 @@
 import os
+os.makedirs(os.path.expanduser("~/.config/dolby-dts-cinema-3d"), exist_ok=True)
+import os
 import math, json, struct, threading, subprocess, time, random
 import numpy as np
 from PySide6.QtWidgets import QWidget, QFrame
 from PySide6.QtCore import Qt, QTimer, Signal, QRectF
 from PySide6.QtGui import QPainter, QColor, QLinearGradient, QRadialGradient, QPen, QFont, QBrush, QPainterPath, QFontMetricsF
 
-LOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "audio_spy.log")
+LOG_PATH = os.path.join(os.path.expanduser("~/.config/dolby-dts-cinema-3d"), "audio_spy.log")
 
 def write_log(msg):
     try:
