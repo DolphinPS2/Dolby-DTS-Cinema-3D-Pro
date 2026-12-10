@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+active_profile.txt
+theme_idx.txt
+output_mode.txt
+wide_voice.txt
+wide_rear.txt
+audio_spy.log
+/tmp/*.conf
+.idea/
+.vscode/
