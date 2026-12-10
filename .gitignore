@@ -9,3 +9,5 @@ audio_spy.log
 /tmp/*.conf
 .idea/
 .vscode/
+
+*.bak
