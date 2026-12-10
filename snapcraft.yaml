@@ -1,0 +1,34 @@
+name: dolby-dts-cinema-3d
+base: core22
+version: "1.0.0"
+summary: Гибридная аудиоконсоль 5.1 / 7.1 для PipeWire
+description: |
+  Профессиональная аудиоконсоль для CachyOS и Linux.
+  Включает эффект Хааса, 7.1 HRTF, регулировку тылов и 12 тем оформления.
+confinement: strict
+grade: stable
+architectures:
+  - amd64
+  - arm64
+
+apps:
+  dolby-dts-cinema-3d:
+    command: bin/main.py
+    extensions: [kde-neon-6]
+    plugs:
+      - audio-playback
+      - audio-record
+      - pulseaudio
+      - network
+      - x11
+      - desktop
+      - desktop-legacy
+      - wayland
+
+parts:
+  app:
+    plugin: python
+    source: .
+    python-packages:
+      - PySide6
+      - numpy
