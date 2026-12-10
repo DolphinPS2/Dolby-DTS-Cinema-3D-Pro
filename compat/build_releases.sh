@@ -41,7 +41,7 @@ GDESK
 chmod +x "$GUI_STAGE/INSTALL.desktop" "$GUI_STAGE/install.sh" "$GUI_STAGE/compat/install_universal.sh"
 tar -czf "$DIST_DIR/dolby-dts-cinema-3d-v${VER}-gui-installer.tar.gz" -C "$BUILD_TMP" "dolby-dts-cinema-3d-v${VER}-gui-installer"
 
-echo "3/5 Сборка .deb пакета (Deepin / Debian / Ubuntu / Mint)..."
+echo "3/5 Сборка .deb пакета..."
 DEB_ROOT="$BUILD_TMP/deb"
 mkdir -p "$DEB_ROOT/DEBIAN" \
          "$DEB_ROOT/usr/share/dolby-dts-cinema-3d" \
@@ -100,7 +100,7 @@ rm -f "$DEB_FILE"
 ar r "$DEB_FILE" "$BUILD_TMP/debian-binary" "$BUILD_TMP/control.tar.gz" "$BUILD_TMP/data.tar.gz" >/dev/null 2>&1
 fi
 
-echo "4/5 Сборка Arch пакета (.pkg.tar.zst)..."
+echo "4/5 Сборка Arch пакета..."
 if command -v makepkg >/dev/null 2>&1; then
 ARCH_BUILD="$BUILD_TMP/arch"
 mkdir -p "$ARCH_BUILD/src/Dolby-DTS-Cinema-3D-Pro-${VER}"
@@ -110,7 +110,7 @@ sed -e "s/^pkgver=.*/pkgver=${VER}/" -e "s/^source=.*/source=()/" -e "s/^sha256s
 (cd "$ARCH_BUILD" && PKGDEST="$DIST_DIR" makepkg -f --noextract --nodeps) || true
 fi
 
-echo "5/5 Сборка AppImage (x86_64)..."
+echo "5/5 Сборка AppImage..."
 APPDIR="$BUILD_TMP/DolbyDTSCinema3D.AppDir"
 mkdir -p "$APPDIR/usr/share/dolby-dts-cinema-3d" "$APPDIR/usr/bin"
 cp -r "$SRC_DIR/main.py" "$SRC_DIR/audio_engine.py" "$SRC_DIR/ui_3d.py" "$SRC_DIR/themes_3d.py" "$SRC_DIR/icon.png" "$SRC_DIR/hrir" "$SRC_DIR/compat" \
