@@ -1,6 +1,7 @@
 name: Cross-Distro CI & Release
 
 on:
+  workflow_dispatch:
   push:
     branches: [ "main" ]
 
