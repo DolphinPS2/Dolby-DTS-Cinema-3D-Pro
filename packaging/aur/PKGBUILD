@@ -1,0 +1,32 @@
+# Maintainer: DolphinPS2 <dolphinps2@github.com>
+pkgname=dolby-dts-cinema-3d
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Hybrid 5.1 / 7.1 Surround Audio Console for Linux (PipeWire)"
+arch=('any')
+url="https://github.com"
+license=('MIT')
+depends=('python' 'python-pyqt6' 'python-numpy' 'python-scipy' 'pipewire-pulse')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com{pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+    cd "${srcdir}/Dolby-DTS-Cinema-3D-Pro-${pkgver}"
+    install -dm755 "${pkgdir}/usr/share/${pkgname}" "${pkgdir}/usr/bin" "${pkgdir}/usr/share/applications"
+    cp -r main.py audio_engine.py ui_3d.py themes_3d.py icon.png hrir compat "${pkgdir}/usr/share/${pkgname}/"
+    printf '#!/bin/sh
+exec python3 /usr/share/dolby-dts-cinema-3d/main.py "$@"
+' > "${pkgdir}/usr/bin/${pkgname}"
+    chmod 755 "${pkgdir}/usr/bin/${pkgname}"
+    install -Dm644 icon.png "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${pkgname}.png"
+    cat << 'DESKTOP' > "${pkgdir}/usr/share/applications/${pkgname}.desktop"
+[Desktop Entry]
+Name=Dolby & DTS Cinema 3D Pro
+Comment=Hybrid 5.1 / 7.1 Surround Audio Console for Linux
+Exec=dolby-dts-cinema-3d
+Icon=dolby-dts-cinema-3d
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Mixer;
+DESKTOP
+}

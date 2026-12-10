@@ -1,4 +1,4 @@
-name: Build & Release Snap
+name: Cross-Distro CI & Release
 
 on:
   push:
@@ -8,32 +8,119 @@ permissions:
   contents: write
 
 jobs:
-  lint-python:
-    name: Python Syntax Check
+  distro-matrix:
+    name: Test on ${{ matrix.name }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu 24.04 (.deb + Xvfb GUI)
+            image: ubuntu:24.04
+            setup: |
+              apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-pyqt6 python3-numpy python3-scipy pipewire-pulse libgl1 libegl1 libxkbcommon-x11-0 binutils xvfb
+              bash compat/build_releases.sh 1.0.0
+              apt-get install -y ./dist/dolby-dts-cinema-3d_1.0.0_all.deb
+              xvfb-run -a timeout 5 python3 /usr/share/dolby-dts-cinema-3d/main.py || [ $? -eq 124 ]
+          - name: Debian 12 Bookworm (.deb)
+            image: debian:12
+            setup: |
+              apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-pyqt6 python3-numpy python3-scipy pipewire-pulse binutils
+              bash compat/build_releases.sh 1.0.0
+              apt-get install -y ./dist/dolby-dts-cinema-3d_1.0.0_all.deb
+              python3 -c "import sys; sys.path.insert(0, \"/usr/share/dolby-dts-cinema-3d\"); import audio_engine, themes_3d; print(\"Debian OK\")"
+          - name: Fedora 41
+            image: fedora:41
+            setup: |
+              dnf install -y python3 python3-pyqt6 python3-numpy python3-scipy pipewire-pulseaudio
+              python3 -c "import audio_engine, themes_3d; print(\"Fedora OK\")"
+          - name: openSUSE Tumbleweed
+            image: opensuse/tumbleweed:latest
+            setup: |
+              zypper --non-interactive refresh && zypper --non-interactive install --no-recommends python3-qt6 python3-numpy python3-scipy pipewire-pulseaudio
+              python3 -c "import audio_engine, themes_3d; print(\"openSUSE OK\")"
+          - name: Arch Linux (PKGBUILD + makepkg)
+            image: archlinux:latest
+            setup: |
+              pacman -Sy --noconfirm python python-pyqt6 python-numpy python-scipy pipewire-pulse base-devel sudo
+              useradd -m builder && echo "builder ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+              chown -R builder:builder .
+              su - builder -c "cd $(pwd) && bash compat/build_releases.sh 1.0.0"
+              pacman -U --noconfirm ./dist/dolby-dts-cinema-3d-1.0.0-1-any.pkg.tar.zst
+              python3 -c "import sys; sys.path.insert(0, \"/usr/share/dolby-dts-cinema-3d\"); import audio_engine, themes_3d; print(\"Arch OK\")"
+    container:
+      image: ${{ matrix.image }}
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Check syntax
+      - name: Run distro verification
+        run: ${{ matrix.setup }}
+
+  build-linux-packages:
+    name: Build DEB, Arch, Run & AppImage
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
         run: |
-          python -m pip install --upgrade pip flake8
-          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+          sudo apt-get update
+          sudo apt-get install -y zstd dpkg-dev curl wget libfuse2t64
+          sudo apt-get install -y makepkg || true
+      - name: Build packages
+        run: bash compat/build_releases.sh 1.0.0
+      - name: Build Arch package in container
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work archlinux:latest bash -c "pacman -Sy --noconfirm base-devel zstd && useradd -m builder && chown -R builder:builder /work && su - builder -c \"cd /work && mkdir -p build_arch/src/Dolby-DTS-Cinema-3D-Pro-1.0.0 && cp -r main.py audio_engine.py ui_3d.py themes_3d.py icon.png hrir compat build_arch/src/Dolby-DTS-Cinema-3D-Pro-1.0.0/ && sed -e 's/^pkgver=.*/pkgver=1.0.0/' -e 's/^source=.*/source=()/' -e 's/^sha256sums=.*/sha256sums=()/' packaging/aur/PKGBUILD > build_arch/PKGBUILD && cd build_arch && PKGDEST=/work/dist makepkg -f --noextract --nodeps && rm -rf /work/build_arch\""
+      - name: Upload Linux Packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages
+          path: dist/*
 
   build-snap:
-    name: Build & Publish Snap
-    needs: lint-python
+    name: Build Snap Package
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Build Snap
         id: build
         uses: snapcore/action-build@v1
+      - name: Upload Snap
+        uses: actions/upload-artifact@v4
+        with:
+          name: snap-package
+          path: ${{ steps.build.outputs.snap }}
+
+  publish-release:
+    name: Publish All Assets to GitHub Release
+    needs: [distro-matrix, build-linux-packages, build-snap]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Create Release Notes
+        run: |
+          cat << 'EOF' > release_notes.md
+          ### Гибридная аудиоконсоль 5.1 / 7.1 для Linux (PipeWire / CachyOS / Arch / Ubuntu / Debian / Fedora / openSUSE)
+
+          * **5.1 Cinema:** Матричный апмикс стерео в 5.1 с использованием PSD, 12 профилей EQ и задержек.
+          * **7.1 HRTF:** Бинауральный конвольвер на базе HeSuVi (поддержка 55+ WAV-профилей).
+          * **Функция «Широкий центр»:** Психоакустическое расширение сцены (эффект Хааса) без потери разборчивости диалогов.
+          * **Регулировка тылов и Bypass:** Усиление задних каналов до +6 дБ и прямой обход эквалайзеров.
+          * **Универсальная установка:** Автоматическая настройка системных зависимостей или автономного Python-окружения при первом запуске на любом дистрибутиве.
+
+          ### 📦 Установка
+          * **Ubuntu / Debian / Mint / Deepin:** `sudo apt install ./dolby-dts-cinema-3d_1.0.0_all.deb`
+          * **CachyOS / Arch / Manjaro:** `sudo pacman -U dolby-dts-cinema-3d-1.0.0-1-any.pkg.tar.zst`
+          * **Универсальный установщик в 1 клик (любой Linux):** `chmod +x DolbyDTSCinema3D-1.0.0-linux.run && ./DolbyDTSCinema3D-1.0.0-linux.run`
+          * **AppImage:** `chmod +x DolbyDTSCinema3D-1.0.0-x86_64.AppImage && ./DolbyDTSCinema3D-1.0.0-x86_64.AppImage`
+          * **Snap:** `sudo snap install --dangerous ./dolby-dts-cinema-3d_1.0_amd64.snap`
+          EOF
       - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0
           name: Dolby & DTS Cinema 3D Pro v1.0
-          files: ${{ steps.build.outputs.snap }}
+          body_path: release_notes.md
+          files: release-assets/*

@@ -2,13 +2,15 @@ import os, subprocess, time, glob, re, threading
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HRIR_DIR = os.path.join(BASE_DIR, "hrir")
-RUN_CONF = "/tmp/dolby-surround-live.conf"
-PID_FILE = "/tmp/dolby-surround-live.pid"
-STATE_FILE = os.path.join(BASE_DIR, "active_profile.txt")
-THEME_FILE = os.path.join(BASE_DIR, "theme_idx.txt")
-OUT_MODE_FILE = os.path.join(BASE_DIR, "output_mode.txt")
-VOICE_FILE = os.path.join(BASE_DIR, "wide_voice.txt")
-REAR_FILE = os.path.join(BASE_DIR, "wide_rear.txt")
+CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".config", "dolby-dts-cinema-3d")
+os.makedirs(CONFIG_DIR, exist_ok=True)
+RUN_CONF = f"/tmp/dolby-surround-live-{os.getuid()}.conf"
+PID_FILE = f"/tmp/dolby-surround-live-{os.getuid()}.pid"
+STATE_FILE = os.path.join(CONFIG_DIR, "active_profile.txt")
+THEME_FILE = os.path.join(CONFIG_DIR, "theme_idx.txt")
+OUT_MODE_FILE = os.path.join(CONFIG_DIR, "output_mode.txt")
+VOICE_FILE = os.path.join(CONFIG_DIR, "wide_voice.txt")
+REAR_FILE = os.path.join(CONFIG_DIR, "wide_rear.txt")
 
 PROFILES = [
     ("DIRECT AUDIO (BYPASS)", "bypass", "Чистый оригинальный звук без цифровой обработки", "DIRECT", ("#475569", "#334155", 0.25)),
