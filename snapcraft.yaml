@@ -11,10 +11,14 @@ confinement: strict
 apps:
   dolby-dts-cinema-3d:
     command: bin/python3 $SNAP/app/main.py
+    desktop: snap/gui/dolby-dts-cinema-3d.desktop
     environment:
-      LD_LIBRARY_PATH: $SNAP/usr/lib/x86_64-linux-gnu:$SNAP/lib/x86_64-linux-gnu
+      LD_LIBRARY_PATH: $SNAP/usr/lib/x86_64-linux-gnu:$SNAP/lib/x86_64-linux-gnu:$SNAP/usr/lib/x86_64-linux-gnu/pulseaudio
       QT_PLUGIN_PATH: $SNAP/lib/python3.10/site-packages/PySide6/Qt/plugins
       QT_QPA_PLATFORM: xcb
+      PIPEWIRE_MODULE_DIR: $SNAP/usr/lib/x86_64-linux-gnu/pipewire-0.3
+      SPA_PLUGIN_DIR: $SNAP/usr/lib/x86_64-linux-gnu/spa-0.2
+      FONTCONFIG_PATH: $SNAP/etc/fonts
     plugs:
       - desktop
       - desktop-legacy
@@ -22,7 +26,6 @@ apps:
       - x11
       - audio-playback
       - audio-record
-      - pulseaudio
       - home
 
 parts:
@@ -34,8 +37,12 @@ parts:
     stage-packages:
       - libpulse0
       - pulseaudio-utils
-      - pipewire-pulse
+      - pipewire
+      - pipewire-bin
+      - libspa-0.2-modules
       - libsndfile1
+      - fonts-noto-core
+      - fonts-noto-mono
       - libgl1
       - libegl1
       - libxkbcommon0
