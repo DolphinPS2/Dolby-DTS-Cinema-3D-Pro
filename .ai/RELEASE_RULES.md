@@ -20,3 +20,8 @@
 * Обязательная матрица проверки в контейнерах: **Ubuntu 24.04 (с Xvfb GUI)**, **Debian 12**, **Fedora 41**, **openSUSE Tumbleweed**, **Arch Linux**.
 * Все собранные файлы автоматически публикуются в **GitHub Releases** через `softprops/action-gh-release@v2` с описанием возможностей и команд установки на русском языке.
 * Папка `dist/` должна быть в `.gitignore` и не коммититься в репозиторий.
+
+## 4. Защита от регулярных ошибок (обязательно проверять)
+* **Отсутствие `python3-pyside6` в репозиториях Ubuntu/Debian:** Если приложение использует `PySide6`, запрещено добавлять `python3-pyside6*` в `Depends` пакета `.deb` или в `apt-get install`. В `.deb` указывать только `python3, python3-venv, python3-pip` (и системные `numpy`/`scipy`), а `PySide6` разворачивать в `~/.local/share/<app-name>/venv` через `python3 -m venv --system-site-packages`.
+* **Запуск строго через обёртку `/usr/bin/<app-name>`:** В `.desktop`-файлах и CI-тестах (`xvfb-run`) запускать приложение только через лаунчер `/usr/bin/<app-name>`, а не напрямую через `python3 /usr/share/.../main.py`, иначе системный Python не увидит `PySide6` внутри `venv`.
+* **Никакого `fpm` и ограничений по тегам:** Не заменять `compat/build_releases.sh` на генераторы вроде `fpm` и не ограничивать запуск CI только тегами `v*` — релиз со всеми 6 форматами должен собираться при каждом пуше в `main`.
