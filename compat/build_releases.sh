@@ -86,7 +86,7 @@ Depends: python3, python3-pyqt6, python3-numpy, python3-scipy
 Recommends: libgl1, libegl1, libxkbcommon-x11-0, libxcb-cursor0, pipewire-pulse, pulseaudio-utils
 Maintainer: DolphinPS2 <dolphinps2@github.com>
 Description: Hybrid 5.1 / 7.1 Surround Audio Console for Linux
-Stereo to 5.1 Cinema upmix and 7.1 HRTF binaural convolver for PipeWire.
+ Stereo to 5.1 Cinema upmix and 7.1 HRTF binaural convolver for PipeWire.
 CTRL
 
 DEB_FILE="$DIST_DIR/dolby-dts-cinema-3d_${VER}_all.deb"
