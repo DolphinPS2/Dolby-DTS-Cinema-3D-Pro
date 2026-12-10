@@ -153,7 +153,7 @@ curl --connect-timeout 5 --max-time 20 -fL "https://github.com" -o "$APPTOOL" ||
 fi
 fi
 if [ -x "$APPTOOL" ]; then
-ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 "$APPTOOL" --no-appstream "$APPDIR" "$DIST_DIR/DolbyDTSCinema3D-${VER}-x86_64.AppImage" >/dev/null 2>&1 || true
+ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 "$APPTOOL" --no-appstream "$APPDIR" "$DIST_DIR/DolbyDTSCinema3D-${VER}-x86_64.AppImage" 
 fi
 
 rm -rf "$BUILD_TMP"
