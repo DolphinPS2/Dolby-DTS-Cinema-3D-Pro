@@ -362,6 +362,25 @@ if __name__ == "__main__":
         sys.exit(0)
 
     app = QApplication(sys.argv)
+    if "SNAP" in os.environ:
+        import subprocess
+        if subprocess.run(["snapctl", "is-connected", "pipewire"]).returncode != 0:
+            from PySide6.QtWidgets import QMessageBox
+            msg = QMessageBox()
+            msg.setWindowTitle("Требуется разрешение PipeWire")
+            msg.setText("Для работы 5.1 / 7.1 аудиодвижка разрешите доступ к PipeWire.
+
+Нажмите «Открыть App Center» и включите переключатель PipeWire, либо выполните в терминале:
+sudo snap connect dolby-dts-cinema-3d:pipewire")
+            btn_store = msg.addButton("Открыть App Center", QMessageBox.AcceptRole)
+            btn_copy = msg.addButton("Скопировать команду", QMessageBox.ActionRole)
+            msg.addButton("Закрыть", QMessageBox.RejectRole)
+            msg.exec()
+            if msg.clickedButton() == btn_store:
+                subprocess.Popen(["xdg-open", "snap://dolby-dts-cinema-3d"])
+            elif msg.clickedButton() == btn_copy:
+                QApplication.clipboard().setText("sudo snap connect dolby-dts-cinema-3d:pipewire")
+
     app.setQuitOnLastWindowClosed(False)
     win = CinemaConsoleWindow(); win.show()
     sys.exit(app.exec())
