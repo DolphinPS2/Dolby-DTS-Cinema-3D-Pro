@@ -1,34 +1,38 @@
 name: dolby-dts-cinema-3d
 base: core22
-version: "1.0.0"
-summary: Гибридная аудиоконсоль 5.1 / 7.1 для PipeWire
+version: "1.0"
+summary: Hybrid 5.1 / 7.1 Surround Audio Console for Linux (PipeWire)
 description: |
-  Профессиональная аудиоконсоль для CachyOS и Linux.
-  Включает эффект Хааса, 7.1 HRTF, регулировку тылов и 12 тем оформления.
-confinement: strict
+  Hybrid 5.1 / 7.1 audio console with matrix upmix, 7.1 HRTF binaural convolver (HeSuVi), wide center and VFD spectrum.
 grade: stable
-architectures:
-  - amd64
-  - arm64
+confinement: strict
 
 apps:
   dolby-dts-cinema-3d:
-    command: bin/main.py
-    extensions: [kde-neon-6]
+    command: bin/python3 $SNAP/app/main.py
     plugs:
-      - audio-playback
-      - audio-record
-      - pulseaudio
-      - network
-      - x11
       - desktop
       - desktop-legacy
       - wayland
+      - x11
+      - audio-playback
+      - audio-record
+      - pulseaudio
+      - home
 
 parts:
   app:
     plugin: python
     source: .
-    python-packages:
-      - PySide6
-      - numpy
+    python-requirements:
+      - requirements.txt
+    stage-packages:
+      - libpulse0
+      - pipewire-pulse
+      - libsndfile1
+      - libgl1
+      - libxcb-xinerama0
+    override-build: |
+      craftctl default
+      mkdir -p $CRAFT_PART_INSTALL/app
+      cp -r *.py hrir icon.png $CRAFT_PART_INSTALL/app/

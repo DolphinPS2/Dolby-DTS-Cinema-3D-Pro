@@ -11,3 +11,7 @@ audio_spy.log
 .vscode/
 
 *.bak
+
+.venv/
+__pycache__/
+*.snap
