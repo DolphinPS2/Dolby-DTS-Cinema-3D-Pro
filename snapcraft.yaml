@@ -33,6 +33,7 @@ parts:
       - requirements.txt
     stage-packages:
       - libpulse0
+      - pulseaudio-utils
       - pipewire-pulse
       - libsndfile1
       - libgl1

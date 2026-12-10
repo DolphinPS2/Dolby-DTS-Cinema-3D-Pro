@@ -5,7 +5,7 @@ from PySide6.QtWidgets import (
     QGridLayout, QComboBox, QPushButton, QSystemTrayIcon, QMenu, QScrollArea
 )
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QAction, QPainter, QColor, QLinearGradient, QPixmap, QIcon, QFont, QPen
+from PySide6.QtGui import QAction, QActionGroup, QPainter, QColor, QLinearGradient, QPixmap, QIcon, QFont, QPen
 import audio_engine as eng
 from themes_3d import SKINS
 from ui_3d import Recess3DFrame, Bevel3DButton, VfdDisplayWidget
@@ -250,9 +250,12 @@ class CinemaConsoleWindow(QMainWindow):
         a_show = QAction("Открыть консоль 3D", self); a_show.triggered.connect(self.showNormal); menu.addAction(a_show)
         menu.addSeparator()
         self.tray_actions = {}
+        self.tray_group = QActionGroup(self)
+        self.tray_group.setExclusive(True)
         for title, fname, _, _, _ in eng.PROFILES[:7]:
             a = QAction(title, self)
             a.setCheckable(True)
+            self.tray_group.addAction(a)
             a.triggered.connect(lambda checked=False, f=fname, t=title: self.on_select_profile(f, t))
             menu.addAction(a)
             self.tray_actions[fname] = (a, title)
