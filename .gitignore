@@ -16,3 +16,4 @@ audio_spy.log
 __pycache__/
 *.snap
 dist/
+banner.png

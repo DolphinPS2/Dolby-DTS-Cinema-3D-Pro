@@ -1,6 +1,7 @@
 name: dolby-dts-cinema-3d
 base: core22
 version: "1.0"
+icon: snap/gui/icon.png
 summary: Hybrid 5.1 / 7.1 Surround Audio Console for Linux (PipeWire)
 description: |
   Hybrid 5.1 / 7.1 audio console with matrix upmix, 7.1 HRTF binaural convolver (HeSuVi), wide center and VFD spectrum.
@@ -12,7 +13,8 @@ apps:
     command: bin/python3 $SNAP/app/main.py
     environment:
       LD_LIBRARY_PATH: $SNAP/usr/lib/x86_64-linux-gnu:$SNAP/lib/x86_64-linux-gnu
-      QT_QPA_PLATFORM_PLUGIN_PATH: $SNAP/lib/python3.12/site-packages/PySide6/Qt/plugins/platforms
+      QT_PLUGIN_PATH: $SNAP/lib/python3.10/site-packages/PySide6/Qt/plugins
+      QT_QPA_PLATFORM: xcb
     plugs:
       - desktop
       - desktop-legacy
@@ -34,7 +36,20 @@ parts:
       - pipewire-pulse
       - libsndfile1
       - libgl1
+      - libegl1
+      - libxkbcommon0
+      - libxkbcommon-x11-0
+      - libdbus-1-3
+      - libfontconfig1
+      - libxcb-cursor0
+      - libxcb-icccm4
+      - libxcb-image0
+      - libxcb-keysyms1
+      - libxcb-render-util0
+      - libxcb-shape0
       - libxcb-xinerama0
+      - libxcb-xkb1
+      - libx11-xcb1
     override-build: |
       craftctl default
       mkdir -p $CRAFT_PART_INSTALL/app
