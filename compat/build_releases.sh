@@ -82,7 +82,7 @@ Version: ${VER}
 Section: sound
 Priority: optional
 Architecture: all
-Depends: python3, python3-pyside6.qtwidgets, python3-pyside6.qtgui, python3-pyside6.qtcore, python3-numpy, python3-scipy
+Depends: python3, python3-venv, python3-pip, python3-numpy, python3-scipy
 Recommends: libgl1, libegl1, libxkbcommon-x11-0, libxcb-cursor0, pipewire-pulse, pulseaudio-utils
 Maintainer: DolphinPS2 <dolphinps2@github.com>
 Description: Hybrid 5.1 / 7.1 Surround Audio Console for Linux

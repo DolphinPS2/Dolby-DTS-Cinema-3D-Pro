@@ -21,9 +21,9 @@ run_root() {
 if command -v pacman >/dev/null 2>&1; then
     run_root "pacman -Sy --noconfirm --needed python pyside6 python-numpy python-scipy pipewire-pulse"
 elif command -v apt-get >/dev/null 2>&1; then
-    run_root "apt-get update && apt-get install -y python3 python3-pyside6.qtwidgets python3-pyside6.qtgui python3-pyside6.qtcore python3-numpy python3-scipy pipewire-pulse libxcb-cursor0 libgl1 curl tar xz-utils || true"
+    run_root "apt-get update && apt-get install -y python3 python3-venv python3-pip python3-numpy python3-scipy pipewire-pulse libxcb-cursor0 libgl1 curl tar xz-utils || true"
 elif command -v dnf >/dev/null 2>&1; then
-    run_root "dnf install -y python3 python3-pyside6.qtwidgets python3-pyside6.qtgui python3-pyside6.qtcore python3-numpy python3-scipy pipewire-pulseaudio || true"
+    run_root "dnf install -y python3 python3-venv python3-pip python3-numpy python3-scipy pipewire-pulseaudio || true"
 elif command -v zypper >/dev/null 2>&1; then
     run_root "zypper install -y python3 python3-pyside6 python3-numpy python3-scipy pipewire-pulseaudio || true"
 fi
