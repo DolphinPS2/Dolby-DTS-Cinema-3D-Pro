@@ -22,7 +22,7 @@ jobs:
               bash compat/build_releases.sh 1.0.0
               apt-get install -y ./dist/dolby-dts-cinema-3d_1.0.0_all.deb
               python3 -m venv --system-site-packages /root/.local/share/dolby-dts-cinema-3d/venv && /root/.local/share/dolby-dts-cinema-3d/venv/bin/pip install --no-cache-dir PySide6
-              xvfb-run -a timeout 5 python3 /usr/share/dolby-dts-cinema-3d/main.py || [ $? -eq 124 ]
+              xvfb-run -a timeout 5 dolby-dts-cinema-3d || [ $? -eq 124 ]
           - name: Debian 12 Bookworm (.deb)
             image: debian:12
             setup: |
