@@ -34,7 +34,7 @@ jobs:
           - name: Fedora 41
             image: fedora:41
             setup: |
-              dnf install -y python3 python3-venv python3-pip python3-numpy python3-scipy pipewire-pulseaudio
+              dnf install -y python3 python3-pip python3-numpy python3-scipy pipewire-pulseaudio && pip3 install --no-cache-dir PySide6
               python3 -c "import audio_engine, themes_3d; print(\"Fedora OK\")"
           - name: openSUSE Tumbleweed
             image: opensuse/tumbleweed:latest
