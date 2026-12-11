@@ -374,7 +374,10 @@ if __name__ == "__main__":
             msg.addButton("Закрыть", QMessageBox.RejectRole)
             msg.exec()
             if msg.clickedButton() == btn_set:
-                subprocess.Popen(["gnome-control-center", "applications", "dolby-dts-cinema-3d"])
+                from PySide6.QtDBus import QDBusConnection, QDBusMessage, QDBusVariant
+                m = QDBusMessage.createMethodCall("org.gnome.Settings", "/org/gnome/Settings", "org.gtk.Actions", "Activate")
+                m.setArguments(["launch-panel", [QDBusVariant(["applications", [QDBusVariant(["dolby-dts-cinema-3d"])]])], {}])
+                QDBusConnection.sessionBus().call(m)
             elif msg.clickedButton() == btn_copy:
                 QApplication.clipboard().setText("sudo snap connect dolby-dts-cinema-3d:pipewire")
     app.setQuitOnLastWindowClosed(False)
