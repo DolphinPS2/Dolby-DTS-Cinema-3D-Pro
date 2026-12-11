@@ -364,22 +364,19 @@ if __name__ == "__main__":
     app = QApplication(sys.argv)
     if "SNAP" in os.environ:
         import subprocess
-        if subprocess.run(["snapctl", "is-connected", "pipewire"]).returncode != 0:
+        pw_ok = os.access(f"/run/user/{os.getuid()}/pipewire-0", os.R_OK | os.W_OK)
+        rec_ok = subprocess.run(["snapctl", "is-connected", "audio-record"]).returncode == 0
+        if not pw_ok or not rec_ok:
             from PySide6.QtWidgets import QMessageBox
             msg = QMessageBox()
-            msg.setWindowTitle("Требуется разрешение PipeWire")
-            msg.setText("Для работы 5.1 / 7.1 аудиодвижка разрешите доступ к PipeWire." + chr(10)*2 + "Откройте Настройки -> Приложения -> Dolby & DTS Cinema 3D Pro и включите PipeWire, либо выполните в терминале:" + chr(10) + "sudo snap connect dolby-dts-cinema-3d:pipewire")
-            btn_set = msg.addButton("Открыть настройки", QMessageBox.AcceptRole)
-            btn_copy = msg.addButton("Скопировать команду", QMessageBox.ActionRole)
+            msg.setWindowFlags(msg.windowFlags() | Qt.WindowStaysOnTopHint)
+            msg.setWindowTitle("Требуются разрешения PipeWire")
+            msg.setText("Для работы 5.1 / 7.1 звука и VFD-спектра включите разрешения PipeWire и Audio Record в Настройках системы (Приложения -> Dolby & DTS Cinema 3D Pro) или выполните в терминале:" + chr(10)*2 + "sudo snap connect dolby-dts-cinema-3d:pipewire && sudo snap connect dolby-dts-cinema-3d:audio-record")
+            btn_copy = msg.addButton("Скопировать команду", QMessageBox.AcceptRole)
             msg.addButton("Закрыть", QMessageBox.RejectRole)
             msg.exec()
-            if msg.clickedButton() == btn_set:
-                from PySide6.QtDBus import QDBusConnection, QDBusMessage, QDBusVariant
-                m = QDBusMessage.createMethodCall("org.gnome.Settings", "/org/gnome/Settings", "org.gtk.Actions", "Activate")
-                m.setArguments(["launch-panel", [QDBusVariant(["applications", [QDBusVariant(["dolby-dts-cinema-3d"])]])], {}])
-                QDBusConnection.sessionBus().call(m)
-            elif msg.clickedButton() == btn_copy:
-                QApplication.clipboard().setText("sudo snap connect dolby-dts-cinema-3d:pipewire")
+            if msg.clickedButton() == btn_copy:
+                QApplication.clipboard().setText("sudo snap connect dolby-dts-cinema-3d:pipewire && sudo snap connect dolby-dts-cinema-3d:audio-record")
     app.setQuitOnLastWindowClosed(False)
     win = CinemaConsoleWindow(); win.show()
     sys.exit(app.exec())

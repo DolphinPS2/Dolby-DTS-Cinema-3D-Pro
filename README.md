@@ -19,7 +19,8 @@
 
 ## 📦 Установка
 ### Способ 1: Snap (Рекомендуемый)
-`sudo snap install dolby-dts-cinema-3d`
+`sudo snap install dolby-dts-cinema-3d
+sudo snap connect dolby-dts-cinema-3d:pipewire && sudo snap connect dolby-dts-cinema-3d:audio-record  # Разрешить доступ к PipeWire и спектру`
 
 ### Способ 2: Из исходного кода
 1. Установите зависимости: `pip install -r requirements.txt`
