@@ -1,7 +1,12 @@
 # DOLBY & DTS CINEMA 3D PRO 🎬🎧
 
-[![GitHub release](https://img.shields.io/github/v/release/DolphinPS2/Dolby-DTS-Cinema-3D-Pro)](https://github.com/DolphinPS2/Dolby-DTS-Cinema-3D-Pro)
-[![Snapcraft](https://snapcraft.io/dolby-dts-cinema-3d/badge.svg)](https://snapcraft.io/dolby-dts-cinema-3d)
+<p align="center">
+  <a href="https://github.com/DolphinPS2/Dolby-DTS-Cinema-3D-Pro/releases/download/v1.0/DolbyDTSCinema3D-1.0.0-linux.run"><img src="https://img.shields.io/badge/Download-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download Linux"/></a>
+  <a href="https://github.com/DolphinPS2/Dolby-DTS-Cinema-3D-Pro/releases/tag/v1.0#user-content-assets-list"><img src="https://img.shields.io/badge/All-Releases-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="All Releases"/></a>
+</p>
+
+
+[](https://snapcraft.io/dolby-dts-cinema-3d)
 
 Гибридная аудиоконсоль 5.1 / 7.1 для Linux (CachyOS / KDE Plasma / PipeWire).
 Проект объединяет в себе лучшие алгоритмы объемного звука, визуализацию VFD и удобное управление профилями.
